@@ -53,7 +53,7 @@ impl Rule for NoDuplicateContentRule {
                             severity: policy.no_duplicate_severity,
                             message: format!(
                                 "Asset '{}' is a byte-identical duplicate of canonical asset '{}' (SHA-256: {}).",
-                                asset.relative_path, group.canonical_asset_id, &group.content_hash[..8]
+                                asset.relative_path, group.canonical_asset_id, group.content_hash.get(..8).unwrap_or(&group.content_hash)
                             ),
                             target_asset_id: Some(asset.id.clone()),
                             target_asset_path: asset.path.clone(),

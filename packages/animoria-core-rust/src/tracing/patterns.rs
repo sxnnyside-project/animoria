@@ -589,19 +589,20 @@ fn parse_dynamic_pattern_from_token(
 
     let start_idx = first_marker_start?;
 
-    // Find the last dynamic marker end
+    // Find the last dynamic marker end (must be at or after `start_idx`)
     let mut last_marker_end: Option<usize> = None;
-    if let Some(r_close) = clean.rfind('}').or_else(|| clean.rfind(')')) {
-        last_marker_end = Some(r_close + 1);
-    } else if let Some(last_dollar) = clean.rfind('$') {
-        let mut j = last_dollar + 1;
+    let tail = &clean[start_idx..];
+    if let Some(r_close) = tail.rfind('}').or_else(|| tail.rfind(')')) {
+        last_marker_end = Some(start_idx + r_close + 1);
+    } else if let Some(last_dollar) = tail.rfind('$') {
+        let mut j = start_idx + last_dollar + 1;
         while j < bytes.len() && (bytes[j].is_ascii_alphanumeric() || bytes[j] == b'_') {
             j += 1;
         }
         last_marker_end = Some(j);
     }
 
-    let end_idx = last_marker_end.unwrap_or(start_idx);
+    let end_idx = last_marker_end.unwrap_or(start_idx).max(start_idx);
 
     let before = &clean[..start_idx];
     let after = if end_idx <= clean.len() {
@@ -661,7 +662,12 @@ fn parse_dynamic_pattern_from_token(
 
     // If dir_prefix is None and variable was at the start (e.g. `$_imagePath/foo.png`),
     // resolve against `vars`
-    if dir_prefix.is_none() && start_idx == 0 {
+    if dir_prefix.is_none()
+        && start_idx == 0
+        && end_idx > 1
+        && clean.is_char_boundary(1)
+        && clean.is_char_boundary(end_idx)
+    {
         let var_text = &clean[1..end_idx];
         let var_name = var_text.trim_matches(['{', '}']);
         if let Some(val) = vars.get(var_name).or_else(|| vars.get(&clean[..end_idx])) {
@@ -981,8 +987,8 @@ pub fn extract_exported_identifier(line: &str) -> Option<String> {
                 return Some(id);
             }
         } else if let Some(open) = trimmed.find('{') {
-            if let Some(close) = trimmed.find('}') {
-                let inside = trimmed[open + 1..close].trim();
+            if let Some(rel_close) = trimmed[open + 1..].find('}') {
+                let inside = trimmed[open + 1..open + 1 + rel_close].trim();
                 let id: String = inside
                     .chars()
                     .take_while(|c| c.is_alphanumeric() || *c == '_' || *c == '$')
@@ -1330,5 +1336,16 @@ mod tests {
             src_path,
             &pat,
         ));
+    }
+
+    #[test]
+    fn test_unclosed_interpolation_does_not_panic() {
+        let vars = std::collections::HashMap::new();
+        // Regression test: unclosed `{` combined with `\(` used to yield start_idx=0, end_idx=0
+        // and panic on `&clean[1..end_idx]` ("byte range starts at 1 but ends at 0").
+        assert!(parse_dynamic_pattern_from_token("{foo\\(bar", &vars).is_none());
+        assert!(parse_dynamic_pattern_from_token("\\(unclosed", &vars).is_none());
+        let pat = parse_dynamic_pattern_from_token("a)b${unclosed", &vars);
+        assert!(pat.is_some());
     }
 }

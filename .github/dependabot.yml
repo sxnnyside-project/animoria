@@ -1,38 +1,85 @@
 version: 2
 updates:
-  # Package dependencies across npm/pnpm workspace
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
+      interval: weekly
+    open-pull-requests-limit: 2
     commit-message:
-      prefix: "chore"
-      prefix-development: "chore"
+      prefix: "chore(deps)"
     groups:
-      dev-dependencies:
-        patterns:
-          - "@types/*"
-          - "typescript"
-          - "@biomejs/*"
-          - "vitest"
-          - "@vitest/*"
-          - "vite"
+      github-actions-major:
+        patterns: ["*"]
+        update-types: ["major"]
+      github-actions-minor:
+        patterns: ["*"]
+        update-types: ["minor"]
+      github-actions-patch:
+        patterns: ["*"]
+        update-types: ["patch"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
-  # GitHub Actions workflow dependencies
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: weekly
+    open-pull-requests-limit: 2
     commit-message:
-      prefix: "ci"
+      prefix: "chore(deps)"
+    groups:
+      npm-major:
+        patterns: ["*"]
+        update-types: ["major"]
+      npm-minor:
+        patterns: ["*"]
+        update-types: ["minor"]
+      npm-patch:
+        patterns: ["*"]
+        update-types: ["patch"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
-  # Gradle dependencies for the JetBrains plugin
-  - package-ecosystem: "gradle"
-    directory: "/packages/animoria-jetbrains"
+  - package-ecosystem: cargo
+    directory: /packages/animoria-core-rust
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: weekly
+    open-pull-requests-limit: 2
     commit-message:
-      prefix: "chore(jetbrains)"
+      prefix: "chore(deps)"
+    groups:
+      cargo-major:
+        patterns: ["*"]
+        update-types: ["major"]
+      cargo-minor:
+        patterns: ["*"]
+        update-types: ["minor"]
+      cargo-patch:
+        patterns: ["*"]
+        update-types: ["patch"]
+      cargo-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: gradle
+    directory: /packages/animoria-jetbrains
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      gradle-major:
+        patterns: ["*"]
+        update-types: ["major"]
+      gradle-minor:
+        patterns: ["*"]
+        update-types: ["minor"]
+      gradle-patch:
+        patterns: ["*"]
+        update-types: ["patch"]
+      gradle-security:
+        applies-to: security-updates
+        patterns: ["*"]

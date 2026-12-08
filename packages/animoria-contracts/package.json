@@ -1,6 +1,6 @@
 {
   "name": "@animoria/contracts",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "description": "Shared canonical data types, protocol definitions, and UI contracts for Animoria.",
   "license": "MIT",

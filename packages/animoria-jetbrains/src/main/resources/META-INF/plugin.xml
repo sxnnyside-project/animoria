@@ -19,6 +19,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+        <h4>2.4.1</h4>
+        <ul>
+            <li>Fixed an internal panic in dynamic pattern tracing when scanning tokens with unclosed interpolation delimiters.</li>
+            <li>Hardened duplicate hash formatting and export parsing against short or malformed inputs.</li>
+            <li>Updated workspace, Gradle wrapper, and CI dependencies.</li>
+        </ul>
         <h4>2.4.0</h4>
         <ul>
             <li>Fixed Android Studio & multi-module project content root discovery, ensuring assets at project root are discovered reliably.</li>

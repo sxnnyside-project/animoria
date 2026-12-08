@@ -95,7 +95,7 @@ pub fn execute_report(target_path: &Path, is_json: bool) -> anyhow::Result<i32> 
             println!(
                 "    • {bold}{}{reset} (SHA-256: {})",
                 g.id,
-                dim(&g.content_hash[..8])
+                dim(g.content_hash.get(..8).unwrap_or(&g.content_hash))
             );
             println!("       Canonical: {}", success(&g.canonical_asset_id));
             let dup_ids: Vec<_> = g

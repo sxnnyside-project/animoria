@@ -1,6 +1,6 @@
 {
   "name": "animoria",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Ultra-fast cross-IDE asset intelligence, motion analytics, and automated deduplication engine",
   "license": "MIT",
   "author": "Sxnnyside",
@@ -37,11 +37,11 @@
     "verify:packaged-daemon": "node scripts/verify-packaged-daemon.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "husky": "9.1.7",
-    "turbo": "2.11.11",
+    "turbo": "2.11.14",
     "typescript": "7.0.2"
   }
 }

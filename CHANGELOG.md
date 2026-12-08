@@ -11,6 +11,20 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [2.4.1] — 2026-12-08
+
+### Fixed
+
+- **Core Rust (`tracing::patterns`)**: Fixed an internal panic (`byte range starts at 1 but ends at 0`) during `scan` when parsing tokens with unclosed interpolation delimiters (`{` or `\(` without matching closing delimiters).
+- **Core Rust (`no_duplicates`, `report`, `patterns`)**: Hardened `content_hash` prefix slicing and `export { ... }` brace matching against short or malformed inputs.
+- **CI (`package-validation`)**: Added Cargo and Gradle caching and increased `timeout-minutes` to `30` to prevent 15-minute job cancellation during plugin packaging and verification.
+
+### Changed
+
+- **Dependencies & Tooling**: Updated workspace packages, Biome (`2.6.10`), Vite (`8.4.1`), Vitest (`5.1.2`), Turbo (`2.11.14`), Gradle wrapper (`9.9.3`), Cargo lockfile, and GitHub Actions; standardized `.github/dependabot.yml` with weekly grouped updates across all four ecosystems.
+
+---
+
 ## [2.4.0] — 2026-11-24
 
 ### Added
@@ -354,7 +368,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-[Unreleased]: https://github.com/sxnnyside-project/animoria/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/sxnnyside-project/animoria/compare/v2.4.1...HEAD
+[2.4.1]: https://github.com/sxnnyside-project/animoria/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/sxnnyside-project/animoria/compare/v2.3.3...v2.4.0
 [2.3.3]: https://github.com/sxnnyside-project/animoria/compare/v2.3.2...v2.3.3
 [2.3.2]: https://github.com/sxnnyside-project/animoria/compare/v2.3.1...v2.3.2

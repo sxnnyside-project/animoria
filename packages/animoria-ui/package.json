@@ -1,6 +1,6 @@
 {
   "name": "@animoria/ui",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "description": "Animoria's shared product UI: Lit components that render a WorkspaceAnalysis and emit host intent. No host APIs, no governance decisions.",
   "type": "module",
@@ -27,14 +27,14 @@
   },
   "dependencies": {
     "@animoria/contracts": "workspace:*",
-    "@rive-app/canvas": "^2.50.0",
+    "@rive-app/canvas": "^2.57.1",
     "lit": "^3.3.3",
     "lottie-web": "5.13.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }
