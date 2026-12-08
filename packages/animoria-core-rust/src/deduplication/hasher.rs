@@ -24,7 +24,12 @@ pub fn compute_file_sha256(path: &Path) -> std::io::Result<String> {
     }
 
     let hash = hasher.finalize();
-    Ok(format!("{:x}", hash))
+    let mut hex = String::with_capacity(hash.len() * 2);
+    for byte in hash {
+        use std::fmt::Write;
+        let _ = write!(hex, "{byte:02x}");
+    }
+    Ok(hex)
 }
 
 /// Hashes every asset's content in parallel via Rayon.

@@ -23,7 +23,7 @@ pub fn parse_svg(path: &Path, asset: &mut Asset) -> Result<(), String> {
         match reader.read_event_into(&mut buf) {
             Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
                 let name = e.name();
-                let name_str = String::from_utf8_lossy(name.as_ref()).to_lowercase();
+                let name_str = name.as_ref().to_lowercase();
 
                 if name_str == "svg" && !found_svg {
                     found_svg = true;
@@ -31,8 +31,8 @@ pub fn parse_svg(path: &Path, asset: &mut Asset) -> Result<(), String> {
                     let mut viewbox_dims: Option<(u32, u32)> = None;
 
                     for attr in e.attributes().flatten() {
-                        let key = String::from_utf8_lossy(attr.key.as_ref()).to_lowercase();
-                        let attr_value = String::from_utf8_lossy(&attr.value).to_string();
+                        let key = attr.key.as_ref().to_lowercase();
+                        let attr_value = attr.value.to_string();
 
                         if key == "width" {
                             width = parse_dimension(&attr_value);
@@ -65,7 +65,7 @@ pub fn parse_svg(path: &Path, asset: &mut Asset) -> Result<(), String> {
                 }
             }
             Ok(Event::Text(ref e)) => {
-                let text = String::from_utf8_lossy(e.as_ref()).to_lowercase();
+                let text = e.as_ref().to_lowercase();
                 if text.contains("@keyframes") || text.contains("animation:") {
                     is_animated = true;
                 }
