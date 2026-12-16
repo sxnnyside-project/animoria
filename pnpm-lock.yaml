@@ -67,8 +67,8 @@ importers:
         specifier: workspace:*
         version: link:../animoria-contracts
       '@rive-app/canvas':
-        specifier: ^2.57.1
-        version: 2.57.1
+        specifier: ^2.59.0
+        version: 2.59.0
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -591,8 +591,8 @@ packages:
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
 
-  '@rive-app/canvas@2.57.1':
-    resolution: {integrity: sha512-/KBvP0ckC/MxjcU85eySsGO0FLB77BXBZ/GOrKb4ovCk0DNWLOTRo2v5WH90wtWrUhO9mGS4G3g4u3hNHRIHHw==}
+  '@rive-app/canvas@2.59.0':
+    resolution: {integrity: sha512-iTVN+OvKa0EIkCln0WyRjF/OaygMrXrQ9qoAeACF1tVHcVIs5mud7/BsI0flBWnjOYcqq1Q/63g+O9KZH4nKbw==}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     resolution: {integrity: sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==}
@@ -2256,7 +2256,7 @@ snapshots:
 
   '@oxc-project/types@0.160.0': {}
 
-  '@rive-app/canvas@2.57.1': {}
+  '@rive-app/canvas@2.59.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
