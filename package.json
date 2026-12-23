@@ -37,11 +37,11 @@
     "verify:packaged-daemon": "node scripts/verify-packaged-daemon.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "husky": "9.1.7",
-    "turbo": "2.11.14",
+    "turbo": "2.11.17",
     "typescript": "7.0.2"
   }
 }
