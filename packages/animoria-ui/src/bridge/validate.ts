@@ -2,8 +2,7 @@ import type { HostInbound, HostOutbound } from './types.js';
 import { INBOUND_TYPES, OUTBOUND_TYPES } from './types.js';
 
 export type ValidationResult<T> =
-  | { readonly ok: true; readonly message: T }
-  | { readonly ok: false; readonly reason: string };
+  { readonly ok: true; readonly message: T } | { readonly ok: false; readonly reason: string };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

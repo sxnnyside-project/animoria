@@ -1,10 +1,5 @@
 export type AnalysisLifecycleState =
-  | 'initializing'
-  | 'analyzing'
-  | 'ready'
-  | 'stale'
-  | 'incomplete'
-  | 'failed';
+  'initializing' | 'analyzing' | 'ready' | 'stale' | 'incomplete' | 'failed';
 import { css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { AnimoriaElement } from '../common/events.js';

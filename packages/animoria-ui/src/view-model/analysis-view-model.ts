@@ -35,8 +35,7 @@ export interface RootSummary {
 }
 
 export type RootFilter =
-  | { readonly kind: 'all' }
-  | { readonly kind: 'root'; readonly rootId: string };
+  { readonly kind: 'all' } | { readonly kind: 'root'; readonly rootId: string };
 
 export const ALL_ROOTS: RootFilter = { kind: 'all' };
 
