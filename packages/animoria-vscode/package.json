@@ -386,7 +386,7 @@
     "@vscode/vsce": "^4.1.1",
     "lottie-web": "5.13.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }
 }
